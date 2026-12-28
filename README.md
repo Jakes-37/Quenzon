@@ -1,4 +1,4 @@
-# Quenzon Links · Rwanda Kitchen
+# Quezonlinks' ltd · Rwanda Kitchen
 
 Chef-curated weekly and monthly meal subscriptions, delivered fresh across Kigali.
 
