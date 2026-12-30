@@ -14,11 +14,11 @@ Quenzon Links delivers chef-prepared lunches, featuring local Rwandan staples an
 
 **Home page**
 
-![Quenzon Links home page](docs/screenshots/home.png)
+![home page](screenshots/home.png)
 
 **Subscription pricing**
 
-![Quenzon Links subscription pricing](docs/screenshots/pricing.png)
+![pricing](screenshots/pricing.png)
 
 ---
 
