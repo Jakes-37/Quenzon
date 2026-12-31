@@ -52,6 +52,21 @@
             border-color: #C5A059;
             background-color: rgba(197, 160, 89, 0.05);
         }
+        .plan-pill {
+            padding: 0.375rem 0.9rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            border: 1px solid #d1d5db;
+            border-radius: 9999px;
+            color: #4b5563;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .plan-pill:hover { border-color: #C5A059; }
+        .plan-pill.active { background: #161A17; color: #fff; border-color: #161A17; }
+        .plan-featured .plan-pill { border-color: rgba(255,255,255,0.3); color: #d1d5db; }
+        .plan-featured .plan-pill.active { background: #C5A059; color: #0b0b0b; border-color: #C5A059; }
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -309,84 +324,93 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Weekly Lite -->
                 <div class="bg-white rounded-lg p-8 border border-gray-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
                     <div>
                         <span class="text-xs font-bold tracking-widest text-brand-gold uppercase">Weekly Lite</span>
-                        <h3 class="font-serif text-2xl font-bold text-gray-900 mt-1">5 Meals / Week</h3>
-                        <p class="text-xs text-gray-500 mt-2">Perfect for weekday office lunches.</p>
-                        
+                        <h3 id="plan-title-weekly" class="font-serif text-2xl font-bold text-gray-900 mt-1">5 Meals / Week</h3>
+                        <p id="plan-blurb-weekly" class="text-xs text-gray-500 mt-2">Perfect for weekday office lunches.</p>
+                        <div id="plan-pills-weekly" class="flex flex-wrap gap-2 mt-4">
+                            <button type="button" onclick="pickPlan('weekly', 0)" class="plan-pill active">5 days</button>
+                            <button type="button" onclick="pickPlan('weekly', 1)" class="plan-pill">7 days</button>
+                        </div>
+
                         <div class="my-6">
-                            <span class="font-serif text-4xl font-bold text-gray-900">35,000 RWF</span>
-                            <span class="text-xs text-gray-400 block mt-1">Approx. $27.00 USD / week</span>
+                            <span id="plan-price-weekly" class="font-serif text-4xl font-bold text-gray-900">25,000 RWF</span>
+                            <span class="text-xs text-gray-400 block mt-1">per week · + delivery fee by zone</span>
                         </div>
 
                         <ul class="space-y-3 text-xs text-gray-600 border-t border-gray-100 pt-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> 5 Lunch Meals (Mon - Fri)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Free Kigali Doorstep Delivery</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> <span id="plan-meals-weekly">5 Lunch Meals (Mon - Fri)</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Doorstep delivery, fee by zone</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Eco-friendly thermal packaging</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Pause or cancel anytime</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Pause or skip a day, up to 1 day before</li>
                         </ul>
                     </div>
-                    <a href="#subscribe" onclick="setPlan('Weekly Lite (5 Meals)')" class="mt-8 block text-center py-3 px-4 border border-gray-900 text-gray-900 font-semibold text-xs tracking-wider uppercase rounded hover:bg-gray-900 hover:text-white transition-colors">
+                    <a href="#subscribe" onclick="selectPlan('weekly')" class="mt-8 block text-center py-3 px-4 border border-gray-900 text-gray-900 font-semibold text-xs tracking-wider uppercase rounded hover:bg-gray-900 hover:text-white transition-colors">
                         Select Plan
                     </a>
                 </div>
 
-                <!-- Executive Monthly (Featured) -->
-                <div class="bg-brand-darkBg text-white rounded-lg p-8 border-2 border-brand-gold shadow-xl flex flex-col justify-between relative transform lg:-translate-y-2">
+                <div class="plan-featured bg-brand-darkBg text-white rounded-lg p-8 border-2 border-brand-gold shadow-xl flex flex-col justify-between relative transform lg:-translate-y-2">
                     <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-gold text-gray-950 font-bold text-[10px] tracking-widest uppercase px-3 py-1 rounded-full">
                         Most Popular
                     </div>
                     <div>
                         <span class="text-xs font-bold tracking-widest text-brand-gold uppercase">Executive Monthly</span>
-                        <h3 class="font-serif text-2xl font-bold text-white mt-1">20 Meals / Month</h3>
-                        <p class="text-xs text-gray-400 mt-2">Complete month-long lunch coverage.</p>
-                        
+                        <h3 id="plan-title-monthly" class="font-serif text-2xl font-bold text-white mt-1">22 Meals / Month</h3>
+                        <p id="plan-blurb-monthly" class="text-xs text-gray-400 mt-2">Complete month-long lunch coverage, weekdays only.</p>
+                        <div id="plan-pills-monthly" class="flex flex-wrap gap-2 mt-4">
+                            <button type="button" onclick="pickPlan('monthly', 0)" class="plan-pill active">22 days</button>
+                            <button type="button" onclick="pickPlan('monthly', 1)" class="plan-pill">30 days</button>
+                        </div>
+
                         <div class="my-6">
-                            <span class="font-serif text-4xl font-bold text-white">130,000 RWF</span>
-                            <span class="text-xs text-gray-400 block mt-1">Approx. $100.00 USD / month</span>
+                            <span id="plan-price-monthly" class="font-serif text-4xl font-bold text-white">110,000 RWF</span>
+                            <span class="text-xs text-gray-400 block mt-1">per month · + delivery fee by zone</span>
                         </div>
 
                         <ul class="space-y-3 text-xs text-gray-300 border-t border-white/10 pt-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> 20 Chef-Curated Meals</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> <span id="plan-meals-monthly">22 Chef-Curated Meals (Weekdays only)</span></li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Priority Morning/Noon Delivery Slot</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Customizable Dietary Preferences</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Free Delivery Across All Kigali Zones</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Vegetarian or non-vegetarian menu</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Delivery across Kigali &amp; Bugesera, fee by zone</li>
                         </ul>
                     </div>
-                    <a href="#subscribe" onclick="setPlan('Executive Monthly (20 Meals)')" class="mt-8 block text-center py-3 px-4 bg-[#C5A059] text-gray-950 font-bold text-xs tracking-wider uppercase rounded hover:bg-brand-goldHover transition-colors">
+                    <a href="#subscribe" onclick="selectPlan('monthly')" class="mt-8 block text-center py-3 px-4 bg-[#C5A059] text-gray-950 font-bold text-xs tracking-wider uppercase rounded hover:bg-brand-goldHover transition-colors">
                         Subscribe Now
                     </a>
                 </div>
 
-                <!-- Family Full Flex -->
                 <div class="bg-white rounded-lg p-8 border border-gray-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
                     <div>
-                        <span class="text-xs font-bold tracking-widest text-brand-gold uppercase">Family & Office Flex</span>
-                        <h3 class="font-serif text-2xl font-bold text-gray-900 mt-1">40 Meals / Month</h3>
-                        <p class="text-xs text-gray-500 mt-2">Shared plans for couples or small teams.</p>
-                        
+                        <span class="text-xs font-bold tracking-widest text-brand-gold uppercase">Daily</span>
+                        <h3 id="plan-title-daily" class="font-serif text-2xl font-bold text-gray-900 mt-1">1 Meal / Day</h3>
+                        <p id="plan-blurb-daily" class="text-xs text-gray-500 mt-2">A single lunch, delivered fresh.</p>
+
                         <div class="my-6">
-                            <span class="font-serif text-4xl font-bold text-gray-900">250,000 RWF</span>
-                            <span class="text-xs text-gray-400 block mt-1">Approx. $192.00 USD / month</span>
+                            <span id="plan-price-daily" class="font-serif text-4xl font-bold text-gray-900">5,000 RWF</span>
+                            <span class="text-xs text-gray-400 block mt-1">per day · + delivery fee by zone</span>
                         </div>
 
                         <ul class="space-y-3 text-xs text-gray-600 border-t border-gray-100 pt-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> 40 Portion-Controlled Meals</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Multi-Address Kigali Delivery</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> VIP Whatsapp Concierge Support</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Weekly Menu Customization</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> <span id="plan-meals-daily">1 Lunch Meal</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Doorstep delivery, fee by zone</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Vegetarian or non-vegetarian menu</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Arrives 11:40 AM – 12:30 PM</li>
                         </ul>
                     </div>
-                    <a href="#subscribe" onclick="setPlan('Family & Office Flex (40 Meals)')" class="mt-8 block text-center py-3 px-4 border border-gray-900 text-gray-900 font-semibold text-xs tracking-wider uppercase rounded hover:bg-gray-900 hover:text-white transition-colors">
+                    <a href="#subscribe" onclick="selectPlan('daily')" class="mt-8 block text-center py-3 px-4 border border-gray-900 text-gray-900 font-semibold text-xs tracking-wider uppercase rounded hover:bg-gray-900 hover:text-white transition-colors">
                         Select Plan
                     </a>
                 </div>
             </div>
+
+            <p class="max-w-3xl mx-auto mt-12 text-center text-xs text-gray-500 leading-relaxed">
+                Delivery is charged by zone (500 – 2,500 RWF) for every delivery and is added to your plan total at checkout. You can pause or skip a day up to one day before delivery; paused or skipped days are not made up. You can cancel, but the remaining balance is not refunded.
+            </p>
         </div>
     </section>
-    
+
 
     <!-- 5. SUBSCRIPTION REGISTRATION SECTION -->
     <section id="subscribe" class="py-24 bg-brand-lightBg text-gray-900">
@@ -411,9 +435,11 @@
                             <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Subscription Plan</label>
                             <div class="relative">
                                 <select id="plan-select" onchange="updateTotalPrice()" class="w-full bg-[#222924] border border-white/10 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-gold appearance-none transition-colors">
-                                    <option value="Weekly Lite (5 Meals)" data-price="35000">Weekly Lite — 35,000 RWF / week</option>
-                                    <option value="Executive Monthly (20 Meals)" data-price="130000" selected>Executive Monthly — 130,000 RWF / month</option>
-                                    <option value="Family & Office Flex (40 Meals)" data-price="250000">Family & Office Flex — 250,000 RWF / month</option>
+                                    <option value="5-Day Week" data-price="25000" data-meals="5">Weekly, 5 days — 25,000 RWF / week</option>
+                                    <option value="7-Day Week" data-price="35000" data-meals="7">Weekly, 7 days — 35,000 RWF / week</option>
+                                    <option value="Weekday Month (22 Meals)" data-price="110000" data-meals="22" selected>Monthly, 22 days — 110,000 RWF / month</option>
+                                    <option value="30-Day Month (30 Meals)" data-price="150000" data-meals="30">Monthly, 30 days — 150,000 RWF / month</option>
+                                    <option value="Daily" data-price="5000" data-meals="1">Daily — 5,000 RWF / day</option>
                                 </select>
                                 <i class="fa-solid fa-chevron-down absolute right-4 top-4 text-gray-400 text-xs pointer-events-none"></i>
                             </div>
@@ -476,7 +502,7 @@
                             </div>
                         </div>
 
-                        <!-- Kigali Neighborhood with Specific Delivery Pricing -->
+                        <!-- Name and phone -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1">
                                 <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Full Name</label>
@@ -488,14 +514,85 @@
                             </div>
                         </div>
 
+                        <!-- Delivery area (zone sets the delivery fee) and start date -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1">
-                                <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Kigali Neighborhood</label>
+                                <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Delivery Area (Kigali &amp; Bugesera)</label>
                                 <select id="location-select" onchange="updateTotalPrice()" class="w-full bg-[#222924] border border-white/10 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-gold">
-                                    <option value="Kimihurura" data-fee="1200">Kimihurura — 1,200 RWF</option>
-                                    <option value="Kacyiru" data-fee="1500">Kacyiru — 1,500 RWF</option>
-                                    <option value="Remera" data-fee="2000">Remera — 2,000 RWF</option>
-                                    <option value="Nyamirambo" data-fee="2500">Nyamirambo — 2,500 RWF</option>
+                                    <optgroup label="Kigali · Zone 1 (1,200 RWF)">
+                                        <option value="Remera, Kigali" data-fee="1200">Remera — 1,200 RWF</option>
+                                        <option value="Gisimenti (Remera), Kigali" data-fee="1200">Gisimenti (Remera) — 1,200 RWF</option>
+                                        <option value="Prince House (Remera), Kigali" data-fee="1200">Prince House (Remera) — 1,200 RWF</option>
+                                        <option value="Amahoro (Remera), Kigali" data-fee="1200">Amahoro (Remera) — 1,200 RWF</option>
+                                        <option value="Rukiri (Remera), Kigali" data-fee="1200">Rukiri (Remera) — 1,200 RWF</option>
+                                        <option value="Nyabisindu, Kigali" data-fee="1200">Nyabisindu — 1,200 RWF</option>
+                                        <option value="Nyarutarama, Kigali" data-fee="1200">Nyarutarama — 1,200 RWF</option>
+                                        <option value="Kimihurura, Kigali" data-fee="1200">Kimihurura — 1,200 RWF</option>
+                                        <option value="Kacyiru, Kigali" data-fee="1200">Kacyiru — 1,200 RWF</option>
+                                        <option value="Kimironko, Kigali" data-fee="1200">Kimironko — 1,200 RWF</option>
+                                    </optgroup>
+                                    <optgroup label="Kigali · Zone 2 (1,500 RWF)">
+                                        <option value="Kibagabaga, Kigali" data-fee="1500">Kibagabaga — 1,500 RWF</option>
+                                        <option value="Gisozi, Kigali" data-fee="1500">Gisozi — 1,500 RWF</option>
+                                        <option value="Kanombe, Kigali" data-fee="1500">Kanombe — 1,500 RWF</option>
+                                        <option value="Kigali International Airport (Kanombe), Kigali" data-fee="1500">Kigali International Airport (Kanombe) — 1,500 RWF</option>
+                                        <option value="Niboye, Kigali" data-fee="1500">Niboye — 1,500 RWF</option>
+                                        <option value="Kabeza, Kigali" data-fee="1500">Kabeza — 1,500 RWF</option>
+                                        <option value="Sonatubes, Kigali" data-fee="1500">Sonatubes — 1,500 RWF</option>
+                                        <option value="Rwandex, Kigali" data-fee="1500">Rwandex — 1,500 RWF</option>
+                                    </optgroup>
+                                    <optgroup label="Kigali · Zone 3 (2,000 RWF)">
+                                        <option value="Kicukiro Center, Kigali" data-fee="2000">Kicukiro Center — 2,000 RWF</option>
+                                        <option value="Gikondo, Kigali" data-fee="2000">Gikondo — 2,000 RWF</option>
+                                        <option value="Muhima, Kigali" data-fee="2000">Muhima — 2,000 RWF</option>
+                                        <option value="Kiyovu, Kigali" data-fee="2000">Kiyovu — 2,000 RWF</option>
+                                        <option value="Nyarugenge (Town/CBD), Kigali" data-fee="2000">Nyarugenge (Town/CBD) — 2,000 RWF</option>
+                                        <option value="Gitega, Kigali" data-fee="2000">Gitega — 2,000 RWF</option>
+                                        <option value="Gacuriro, Kigali" data-fee="2000">Gacuriro — 2,000 RWF</option>
+                                        <option value="Kagugu, Kigali" data-fee="2000">Kagugu — 2,000 RWF</option>
+                                    </optgroup>
+                                    <optgroup label="Kigali · Zone 4 (2,500 RWF)">
+                                        <option value="Nyamirambo, Kigali" data-fee="2500">Nyamirambo — 2,500 RWF</option>
+                                        <option value="Rebero, Kigali" data-fee="2500">Rebero — 2,500 RWF</option>
+                                        <option value="Kabuga, Kigali" data-fee="2500">Kabuga — 2,500 RWF</option>
+                                        <option value="Bumbogo, Kigali" data-fee="2500">Bumbogo — 2,500 RWF</option>
+                                        <option value="Karuruma, Kigali" data-fee="2500">Karuruma — 2,500 RWF</option>
+                                        <option value="Masaka, Kigali" data-fee="2500">Masaka — 2,500 RWF</option>
+                                        <option value="Mageragere, Kigali" data-fee="2500">Mageragere — 2,500 RWF</option>
+                                    </optgroup>
+                                    <optgroup label="Bugesera · Zone 1 (500 RWF)">
+                                        <option value="Cyugaro, Bugesera" data-fee="500">Cyugaro — 500 RWF</option>
+                                        <option value="Rugarama, Bugesera" data-fee="500">Rugarama — 500 RWF</option>
+                                        <option value="Rwankeli, Bugesera" data-fee="500">Rwankeli — 500 RWF</option>
+                                        <option value="Gatoro, Bugesera" data-fee="500">Gatoro — 500 RWF</option>
+                                        <option value="Rubomborana, Bugesera" data-fee="500">Rubomborana — 500 RWF</option>
+                                        <option value="Rugunga, Bugesera" data-fee="500">Rugunga — 500 RWF</option>
+                                        <option value="Kidudu, Bugesera" data-fee="500">Kidudu — 500 RWF</option>
+                                        <option value="Nyarunazi, Bugesera" data-fee="500">Nyarunazi — 500 RWF</option>
+                                        <option value="Nelson Mandela Peace Village, Bugesera" data-fee="500">Nelson Mandela Peace Village — 500 RWF</option>
+                                    </optgroup>
+                                    <optgroup label="Bugesera · Zone 2 (1,000 RWF)">
+                                        <option value="Kibungo, Bugesera" data-fee="1000">Kibungo — 1,000 RWF</option>
+                                        <option value="Nyamabuye, Bugesera" data-fee="1000">Nyamabuye — 1,000 RWF</option>
+                                        <option value="Ntarama Health Centre, Bugesera" data-fee="1000">Ntarama Health Centre — 1,000 RWF</option>
+                                        <option value="Santos Home, Bugesera" data-fee="1000">Santos Home — 1,000 RWF</option>
+                                        <option value="Nyamata District Hospital, Bugesera" data-fee="1000">Nyamata District Hospital — 1,000 RWF</option>
+                                    </optgroup>
+                                    <optgroup label="Bugesera · Zone 3 (1,200 RWF)">
+                                        <option value="Nyamata, Bugesera" data-fee="1200">Nyamata — 1,200 RWF</option>
+                                        <option value="Mayange, Bugesera" data-fee="1200">Mayange — 1,200 RWF</option>
+                                        <option value="Kayenzi, Bugesera" data-fee="1200">Kayenzi — 1,200 RWF</option>
+                                        <option value="Kanzenze, Bugesera" data-fee="1200">Kanzenze — 1,200 RWF</option>
+                                    </optgroup>
+                                    <optgroup label="Bugesera · Zone 4 (2,500 RWF)">
+                                        <option value="Gashora, Bugesera" data-fee="2500">Gashora — 2,500 RWF</option>
+                                        <option value="Mwogo, Bugesera" data-fee="2500">Mwogo — 2,500 RWF</option>
+                                        <option value="Juru, Bugesera" data-fee="2500">Juru — 2,500 RWF</option>
+                                        <option value="Mareba, Bugesera" data-fee="2500">Mareba — 2,500 RWF</option>
+                                        <option value="Ruhuha, Bugesera" data-fee="2500">Ruhuha — 2,500 RWF</option>
+                                        <option value="Kamabuye, Bugesera" data-fee="2500">Kamabuye — 2,500 RWF</option>
+                                        <option value="Ngeruka, Bugesera" data-fee="2500">Ngeruka — 2,500 RWF</option>
+                                    </optgroup>
                                 </select>
                             </div>
                             <div class="space-y-1">
@@ -505,9 +602,9 @@
                         </div>
 
                         <!-- Estimated Total Breakdown -->
-                        <div class="bg-[#1D2520] border border-white/5 rounded p-3 flex justify-between items-center text-xs text-gray-300 font-sans">
+                        <div class="bg-[#1D2520] border border-white/5 rounded p-3 flex justify-between items-center gap-4 text-xs text-gray-300 font-sans">
                             <span>Total (Plan + Delivery):</span>
-                            <span id="calculated-total" class="font-serif text-base font-bold text-brand-gold">131,200 RWF</span>
+                            <span id="calculated-total" class="font-serif text-base font-bold text-brand-gold">—</span>
                         </div>
 
                         <!-- Continue to Payment Submit Button -->
@@ -555,9 +652,9 @@
                     <span class="text-gray-400 block mb-1">Selected Weekly Dishes:</span>
                     <span id="modal-dishes" class="text-[11px] text-gray-200 leading-relaxed block">—</span>
                 </div>
-                <div class="flex justify-between border-t border-white/10 pt-2">
+                <div class="flex justify-between gap-4 border-t border-white/10 pt-2">
                     <span class="text-gray-400">Delivery Zone:</span>
-                    <span id="modal-location" class="text-white">—</span>
+                    <span id="modal-location" class="text-white text-right">—</span>
                 </div>
                 <div class="flex justify-between border-t border-white/10 pt-2 text-sm">
                     <span class="font-semibold text-gray-300">Total Amount Due:</span>
@@ -696,7 +793,7 @@
                     </div>
                     <div class="space-y-1 text-gray-400">
                         <p><i class="fa-solid fa-truck-fast text-brand-gold mr-2"></i>Kigali Doorstep Delivery</p>
-                        <p><i class="fa-solid fa-clock text-brand-gold mr-2"></i>Delivery Window: 11:30 AM – 2:00 PM</p>
+                        <p><i class="fa-solid fa-clock text-brand-gold mr-2"></i>Delivery Window: 11:40 AM – 12:30 PM</p>
                     </div>
                 </div>
 
@@ -730,61 +827,98 @@
             mobileMenu.classList.toggle('hidden');
         });
 
-        // Calculate dynamic total price
-        function updateTotalPrice() {
-            const planSelect = document.getElementById('plan-select');
-            const locSelect = document.getElementById('location-select');
-            
-            const selectedPlanOption = planSelect.options[planSelect.selectedIndex];
-            const selectedLocOption = locSelect.options[locSelect.selectedIndex];
-
-            const planPrice = parseInt(selectedPlanOption.getAttribute('data-price') || 0);
-            const deliveryFee = parseInt(selectedLocOption.getAttribute('data-fee') || 0);
-            const totalPrice = planPrice + deliveryFee;
-
-            document.getElementById('calculated-total').innerText = totalPrice.toLocaleString() + ' RWF';
+        // Reads the selected plan and delivery area.
+        // Delivery fee = the zone's fee x the number of deliveries in the plan.
+        function currentOrder() {
+            const planOpt = document.getElementById('plan-select').selectedOptions[0];
+            const locOpt = document.getElementById('location-select').selectedOptions[0];
+            const planPrice = parseInt(planOpt.dataset.price || 0);
+            const meals = parseInt(planOpt.dataset.meals || 1);
+            const fee = parseInt(locOpt.dataset.fee || 0);
+            return {
+                plan: planOpt.value,
+                planPrice: planPrice,
+                meals: meals,
+                location: locOpt.value,
+                fee: fee,
+                deliveryTotal: fee * meals,
+                total: planPrice + fee * meals
+            };
         }
 
-        // Helper to select plan from cards
+        function updateTotalPrice() {
+            const o = currentOrder();
+            document.getElementById('calculated-total').innerText = o.total.toLocaleString() + ' RWF';
+        }
+
+        // Helper to select plan from the plan cards
         function setPlan(planName) {
-            const planSelect = document.getElementById('plan-select');
-            for (let option of planSelect.options) {
-                if (option.value.includes(planName) || option.text.includes(planName)) {
-                    option.selected = true;
-                    break;
-                }
-            }
+            document.getElementById('plan-select').value = planName;
             updateTotalPrice();
         }
 
-        // Initialize total calculation on load
-        window.addEventListener('DOMContentLoaded', updateTotalPrice);
+        // Plan cards: each card has a chooser (weekly 5/7 days, monthly 22/30 days)
+        const PLAN_DATA = {
+                "weekly": [
+                        {
+                                "key": "5-Day Week",
+                                "title": "5 Meals / Week",
+                                "blurb": "Perfect for weekday office lunches.",
+                                "price": 25000,
+                                "bullet": "5 Lunch Meals (Mon - Fri)"
+                        },
+                        {
+                                "key": "7-Day Week",
+                                "title": "7 Meals / Week",
+                                "blurb": "Lunch every day of the week.",
+                                "price": 35000,
+                                "bullet": "7 Lunch Meals (Every day)"
+                        }
+                ],
+                "monthly": [
+                        {
+                                "key": "Weekday Month (22 Meals)",
+                                "title": "22 Meals / Month",
+                                "blurb": "Complete month-long lunch coverage, weekdays only.",
+                                "price": 110000,
+                                "bullet": "22 Chef-Curated Meals (Weekdays only)"
+                        },
+                        {
+                                "key": "30-Day Month (30 Meals)",
+                                "title": "30 Meals / Month",
+                                "blurb": "Complete month-long lunch coverage, every day.",
+                                "price": 150000,
+                                "bullet": "30 Chef-Curated Meals (Every day)"
+                        }
+                ],
+                "daily": [
+                        {
+                                "key": "Daily",
+                                "title": "1 Meal / Day",
+                                "blurb": "A single lunch, delivered fresh.",
+                                "price": 5000,
+                                "bullet": "1 Lunch Meal"
+                        }
+                ]
+        };
+        const planChoice = { weekly: 0, monthly: 0, daily: 0 };
 
-        // Subscription Form Submit - WhatsApp Workflow
-        function handleSubscriptionSubmit() {
-            const planSelect = document.getElementById('plan-select');
-            const locSelect = document.getElementById('location-select');
-            const plan = planSelect.value;
-            const location = locSelect.value;
-            const deliveryFee = locSelect.options[locSelect.selectedIndex].getAttribute('data-fee');
-            const totalText = document.getElementById('calculated-total').innerText;
-            const startDate = document.getElementById('start-date').value;
-            const name = document.getElementById('cust-name').value || 'Customer';
-            const phone = document.getElementById('cust-phone').value || '';
-
-            const msg = document.getElementById('subscription-message');
-            msg.classList.remove('hidden');
-
-            const text = encodeURIComponent(`Hello Quenzon Links Rwanda Kitchen! I would like to subscribe to a meal plan:\n\n- Name: ${name}\n- Phone: ${phone}\n- Plan: ${plan}\n- Location: ${location} (Delivery: ${parseInt(deliveryFee).toLocaleString()} RWF)\n- Preferred Start Date: ${startDate}\n- Total Estimated: ${totalText}`);
-            
-            setTimeout(() => {
-                window.open(`https://wa.me/?text=${text}`, '_blank');
-                msg.classList.add('hidden');
-            }, 1200);
+        function pickPlan(cat, i) {
+            planChoice[cat] = i;
+            const p = PLAN_DATA[cat][i];
+            document.getElementById('plan-title-' + cat).innerText = p.title;
+            document.getElementById('plan-blurb-' + cat).innerText = p.blurb;
+            document.getElementById('plan-price-' + cat).innerText = p.price.toLocaleString() + ' RWF';
+            document.getElementById('plan-meals-' + cat).innerText = p.bullet;
+            document.querySelectorAll('#plan-pills-' + cat + ' .plan-pill').forEach((b, idx) => b.classList.toggle('active', idx === i));
         }
 
-        // Initialize total calculation on load
-        window.addEventListener('DOMContentLoaded', updateTotalPrice);
+        function selectPlan(cat) {
+            setPlan(PLAN_DATA[cat][planChoice[cat]].key);
+        }
+
+        // Show the starting total as soon as the page loads (this script sits at the end of the page)
+        updateTotalPrice();
 
         // Dietary Menu Selection (Vegetarian vs Non-Vegetarian)
         function selectDiet(dietType) {
@@ -838,24 +972,20 @@
 
         // Open Payment Modal with Dietary Menu & Order Summary
         function handleSubscriptionSubmit() {
-            const planSelect = document.getElementById('plan-select');
-            const locSelect = document.getElementById('location-select');
-            const plan = planSelect.value;
+            const o = currentOrder();
             const diet = document.getElementById('selected-diet').value;
-            const location = locSelect.value;
-            const deliveryFee = locSelect.options[locSelect.selectedIndex].getAttribute('data-fee');
-            const totalText = document.getElementById('calculated-total').innerText;
             const name = document.getElementById('cust-name').value || 'Subscriber';
 
             const checkedDishes = Array.from(document.querySelectorAll('input[name="menu_item"]:checked')).map(cb => cb.value);
             const dishesSummary = checkedDishes.length > 0 ? checkedDishes.join(', ') : "Chef's Weekly Selection";
 
             document.getElementById('modal-name').innerText = name;
-            document.getElementById('modal-plan').innerText = plan;
+            document.getElementById('modal-plan').innerText = o.plan;
             document.getElementById('modal-diet').innerText = diet + ' Menu';
             document.getElementById('modal-dishes').innerText = dishesSummary;
-            document.getElementById('modal-location').innerText = `${location} (+${parseInt(deliveryFee).toLocaleString()} RWF)`;
-            document.getElementById('modal-total').innerText = totalText;
+            document.getElementById('modal-location').innerText =
+                o.location + ' — ' + o.fee.toLocaleString() + ' RWF × ' + o.meals + (o.meals === 1 ? ' delivery' : ' deliveries');
+            document.getElementById('modal-total').innerText = o.total.toLocaleString() + ' RWF';
 
             document.getElementById('payment-modal').classList.remove('hidden');
         }
@@ -866,13 +996,9 @@
 
         // Confirm & Send Order with Dietary Menu to WhatsApp
         function confirmWhatsAppPayment() {
-            const plan = document.getElementById('plan-select').value;
+            const o = currentOrder();
             const diet = document.getElementById('selected-diet').value;
             const dishes = document.getElementById('modal-dishes').innerText;
-            const locSelect = document.getElementById('location-select');
-            const location = locSelect.value;
-            const deliveryFee = locSelect.options[locSelect.selectedIndex].getAttribute('data-fee');
-            const totalText = document.getElementById('calculated-total').innerText;
             const startDate = document.getElementById('start-date').value;
             const name = document.getElementById('cust-name').value || 'Customer';
             const phone = document.getElementById('cust-phone').value || '';
@@ -881,12 +1007,12 @@
                 `Hello Quenzon Links Rwanda Kitchen! I would like to confirm my meal subscription:\n\n` +
                 `- Name: ${name}\n` +
                 `- Phone: ${phone}\n` +
-                `- Plan: ${plan}\n` +
+                `- Plan: ${o.plan} (${o.planPrice.toLocaleString()} RWF)\n` +
                 `- Dietary Menu: ${diet}\n` +
                 `- Selected Dishes: ${dishes}\n` +
-                `- Delivery Zone: ${location} (${parseInt(deliveryFee).toLocaleString()} RWF)\n` +
+                `- Delivery Area: ${o.location} (${o.fee.toLocaleString()} RWF × ${o.meals} = ${o.deliveryTotal.toLocaleString()} RWF)\n` +
                 `- Start Date: ${startDate}\n` +
-                `- Total Due (MTN MoMo - MIZERO Chrispin): ${totalText}`
+                `- Total Due (MTN MoMo - MIZERO Chrispin): ${o.total.toLocaleString()} RWF`
             );
 
             window.open(`https://wa.me/250781070676?text=${text}`, '_blank');
