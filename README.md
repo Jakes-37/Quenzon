@@ -6,7 +6,7 @@ Quenzon Links delivers chef-prepared lunches, featuring local Rwandan staples an
 
 **Live site:** [quenzon.vercel.app](https://quenzon.vercel.app) *(temporary address, will be updated)*
 
-> **Project status:** The customer-facing front end is live. The back end (accounts, subscriptions, payments and admin portals) is under development. Features marked *planned* below are not built yet.
+> **Project status:** The customer-facing front end is live. The back end (accounts, subscriptions, payments and admin portals) is under development. Features marked *planned* below are  not built yet.
 
 ---
 
