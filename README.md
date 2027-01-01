@@ -14,11 +14,11 @@ Quenzon Links delivers chef-prepared lunches, featuring local Rwandan staples an
 
 **Home page**
 
-![home page](screenshots/home.png)
+![Quenzon Links home page](screenshots/home.png)
 
 **Subscription pricing**
 
-![pricing](screenshots/pricing.png)
+![Quenzon Links subscription pricing](screenshots/pricing.png)
 
 ---
 
@@ -138,23 +138,18 @@ The stack is chosen to keep running costs low.
 
 ## Project structure
 
-> This is the planned layout and may change as the back end is built.
-
 ```
 quenzon/
-├── public/            # Static front end (HTML, CSS, JS, images)
-├── functions/         # Back end API functions
-│   ├── auth/
-│   ├── meals/
-│   ├── subscriptions/
-│   ├── orders/
-│   └── payments/
-├── admin/             # Admin and restaurant portals
-├── database/          # SQL schema and migrations
-├── locales/           # English and French translations
-├── docs/
-│   └── screenshots/   # Images used in this README
-├── .env.example       # Example environment variables
+├── index.html           # Customer-facing site
+├── fav.png
+├── netlify/
+│   ├── functions/       # API: sign-up, login, profile, catalog, menu, restaurants, team accounts
+│   └── lib/             # Shared helpers: database clients, validation, permissions
+├── database/            # SQL schema and migrations
+├── docs/                # Setup guide and screenshots
+├── netlify.toml
+├── package.json
+├── .env.example         # Example environment variables
 └── README.md
 ```
 
@@ -178,15 +173,14 @@ cd quenzon
 # 2. Install dependencies
 npm install
 
-# 3. Create your environment file
+# 3. Create your environment file and fill in the values
 cp .env.example .env
-# then fill in the values (see below)
 
-# 4. Start the development server
+# 4. Start the site and the API together
 npm run dev
 ```
 
-To view only the current front end, open `public/index.html` in a browser.
+See [docs/SETUP.md](docs/SETUP.md) for the full setup guide and the API reference.
 
 ---
 
@@ -213,9 +207,9 @@ EMAIL_API_KEY=
 ## Roadmap
 
 - [x] Customer-facing website (HTML, CSS, JavaScript)
-- [ ] Database design
-- [ ] Customer sign-up, login and profiles
-- [ ] Menu and meal management
+- [x] Database design
+- [x] Customer sign-up, login and profiles
+- [x] Menu and meal management
 - [ ] Subscriptions (pause, skip, change, cancel)
 - [ ] One-off orders and order tracking
 - [ ] Payments and renewal reminders
