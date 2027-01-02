@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Quenzon Links back end: Netlify Functions and Supabase",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "scripts": {
     "dev": "npx netlify-cli dev"
   },
